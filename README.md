@@ -2,7 +2,7 @@
 
 **Find the few fixes that clear most of your Intune noncompliance.**
 
-Intune tells you that 123 devices are noncompliant. It does not tell you that fixing BitLocker clears 32 of them outright, that the Windows minimum OS version clears 28 more, and that 18 have simply stopped checking in. intune-why reads your compliance data from Microsoft Graph, groups every failing device by the setting that fails, and ranks the fixes by how many devices each one makes **fully** compliant.
+In the sample tenant, Intune shows 123 noncompliant devices out of 320. Three fixes clear 78 of them: turn on BitLocker (32), update Windows (28), and clean up devices that stopped checking in (18). intune-why reads your compliance data from Microsoft Graph, groups every failing device by the setting that fails, and ranks the fixes by how many devices each one makes **fully** compliant.
 
 ![Simulating the top three fixes raises compliance from 62% to 86%, then the evidence for a custom setting shows how Jev classified it](docs/demo.gif)
 
@@ -101,5 +101,9 @@ python scripts/shadow_jev.py out.jsonl   # re-measure Jev (needs OPENROUTER_API_
 ```
 
 CI runs `script/cibuild` on [Depot CI](https://depot.dev) for every code change that lands on `main`, on Python 3.9 and 3.13.
+
+## About the code
+
+Built with AI coding agents, with my direction and review.
 
 MIT licensed.
